@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Startup Site Library | Premium Web Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Startup<span>Library</span></div>
+        <ul>
+            <li><a href="#home"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="#library"><i class="fa-solid fa-layer-group"></i> Showcase</a></li>
+            <li><a href="#about"><i class="fa-solid fa-circle-info"></i> About</a></li>
+            <li><a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+            <li><a class="security-link" onclick="window.openSecurityModal()"><i class="fa-solid fa-lock"></i> Security</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Expert Web Designs for <br>all Businesses</h1>
+            <p>High-performance websites designed to launch your brand into the digital era.</p>
+            <a href="#library" class="btn-main" style="padding: 1rem 2.5rem; text-decoration: none;"><i class="fa-solid fa-magnifying-glass"></i> Explore Library</a>
+        </div>
+    </header>
+
+    <section id="library" class="library-section">
+        <div class="controls-container">
+            <div class="controls-header">
+                <input type="text" id="siteSearch" placeholder="Search stored links..." style="margin-bottom: 0;">
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn active" onclick="filterSelection('all')"><i class="fa-solid fa-border-all"></i> All Work</button>
+                <button class="filter-btn" onclick="filterSelection('hospitality')"><i class="fa-solid fa-mug-hot"></i> Hospitality</button>
+                <button class="filter-btn" onclick="filterSelection('industrial')"><i class="fa-solid fa-helmet-safety"></i> Industrial</button>
+                <button class="filter-btn" onclick="filterSelection('ecommerce')"><i class="fa-solid fa-cart-shopping"></i> E-Commerce</button>
+                <button class="filter-btn" onclick="filterSelection('service')"><i class="fa-solid fa-briefcase"></i> Professional Services</button>
+            </div>
+        </div>
+
+        <!-- Grid is now populated by JS -->
+        <div class="site-grid" id="projectGrid">
+        </div>
+    </section>
+
+    <!-- Hidden Status Section -->
+    <section id="status-section">
+        <div class="controls-container" style="margin: 0 auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="color: var(--primary-navy); margin: 0;">System Status Panel</h2>
+                <button class="add-btn" onclick="openModal()"><i class="fa-solid fa-plus"></i> Add Link</button>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px;"><strong>Database:</strong> <span style="color: green;">Connected</span></div>
+                <div style="background: #e8f5e9; padding: 1.5rem; border-radius: 8px;"><strong>Admin:</strong> <span style="color: green;">Active</span></div>
+                <div style="background: #fff3e0; padding: 1.5rem; border-radius: 8px;"><strong>Total Links:</strong> <span id="total-links-count">0</span></div>
+                <div style="background: #f3e5f5; padding: 1.5rem; border-radius: 8px;"><strong>Total Visitors:</strong> <span id="total-visitors">0</span></div>
+                <div style="background: #ffebee; padding: 1.5rem; border-radius: 8px;"><strong>Total Likes:</strong> <span id="total-likes">0</span></div>
+                <div style="background: #e0f2f1; padding: 1.5rem; border-radius: 8px;"><strong>Total Comments:</strong> <span id="total-comments">0</span></div>
+                <div style="background: #fff8e1; padding: 1.5rem; border-radius: 8px;"><strong>Total Shares:</strong> <span id="total-shares">0</span></div>
+            </div>
+
+            <div style="margin-top: 3rem; border-top: 1px solid #eee; padding-top: 2rem;">
+                <h3 style="color: var(--primary-navy); margin-bottom: 1rem;">Manage Links</h3>
+                <div id="admin-link-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=600" alt="Team working" style="width:100%; border-radius:15px; box-shadow: var(--shadow);">
+        </div>
+        <div class="about-text">
+            <h2>We Build <span>Digital Foundations</span></h2>
+            <p>
+                At The Startup Site Library, we are a fresh team dedicated to helping entrepreneurs get online without the headache. 
+                As we grow our own portfolio, we offer modern designs and the kind of personalized attention that only a hungry new team can provide.
+                <br><br>
+                Every project is SEO-optimized, lightning-fast, and built to convert. Let us build your digital foundation while we build our reputation.
+            </p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>Start Your <span>Journey</span></h2>
+        <p>Fill out the form below and let's bring your business online.</p>
+        
+        <div class="contact-container">
+            <form onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="contact-name" placeholder="e.g. John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="contact-email" placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Interested In</label>
+                    <input type="text" id="contact-interest" placeholder="e.g. Construction Site Sample">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="contact-message" rows="4" placeholder="Tell us about your project..."></textarea>
+                </div>
+                <button type="submit" class="btn-main" onclick="window.sendGmail()"><i class="fa-brands fa-google"></i> Send via Gmail</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 The Startup Site Library. All rights reserved.</p>
+    </footer>
+
+    <!-- Add Link Modal -->
+    <div id="linkModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="window.closeModal()"><i class="fa-solid fa-xmark"></i></span>
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary-navy);">Add New Website</h2>
+            <form id="addLinkForm" onsubmit="window.handleFormSubmit(event)">
+                <div class="form-group">
+                    <label>Website URL</label>
+                    <input type="url" id="urlInput" placeholder="https://www.example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Site Name</label>
+                    <input type="text" id="nameInput" placeholder="My Awesome Site" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="categoryInput" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 8px;">
+                        <option value="other">Other</option>
+                        <option value="hospitality">Hospitality</option>
+                        <option value="industrial">Industrial</option>
+                        <option value="ecommerce">E-Commerce</option>
+                        <option value="service">Professional Services</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-main"><i class="fa-solid fa-floppy-disk"></i> Save to Library</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Security PIN Modal -->
+    <div id="securityModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <span class="close-modal" onclick="window.closeSecurityModal()"><i class="fa-solid fa-xmark"></i></span>
+            <h2 style="margin-bottom: 1rem; color: var(--primary-navy);">Security Access</h2>
+            <p style="margin-bottom: 1.5rem;">Enter PIN to view status.</p>
+            <input type="password" id="securityPin" placeholder="****" style="font-size: 1.5rem; letter-spacing: 0.5rem; text-align: center; width: 100%; padding: 0.5rem; margin-bottom: 1.5rem; border: 1px solid #ddd; border-radius: 8px;">
+            <button onclick="window.checkPin()" class="btn-main"><i class="fa-solid fa-key"></i> Unlock</button>
+        </div>
+    </div>
+
+    <!-- Comment Modal -->
+    <div id="commentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="window.closeCommentModal()"><i class="fa-solid fa-xmark"></i></span>
+            <h3 style="margin-bottom: 1rem; color: var(--primary-navy);">Comments</h3>
+            <div id="commentsList" class="comment-list"></div>
+            <div style="border-top: 1px solid #eee; padding-top: 1rem;">
+                <textarea id="commentInput" rows="3" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 1rem;" placeholder="Write a comment..."></textarea>
+                <button onclick="window.submitComment()" class="btn-main"><i class="fa-solid fa-paper-plane"></i> Post Comment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="window.closeShareModal()"><i class="fa-solid fa-xmark"></i></span>
+            <h3 style="margin-bottom: 1rem; color: var(--primary-navy);">Share via</h3>
+            <div class="share-grid">
+                <div class="share-option" onclick="window.shareTo('facebook')">
+                    <i class="fa-brands fa-facebook share-icon" style="color: #1877F2;"></i> <span class="share-label">Facebook</span>
+                </div>
+                <div class="share-option" onclick="window.shareTo('tiktok')">
+                    <i class="fa-brands fa-tiktok share-icon" style="color: #000000;"></i> <span class="share-label">TikTok</span>
+                </div>
+                <div class="share-option" onclick="window.shareTo('instagram')">
+                    <i class="fa-brands fa-instagram share-icon" style="color: #E1306C;"></i> <span class="share-label">Instagram</span>
+                </div>
+                <div class="share-option" onclick="window.shareTo('telegram')">
+                    <i class="fa-brands fa-telegram share-icon" style="color: #0088cc;"></i> <span class="share-label">Telegram</span>
+                </div>
+                <div class="share-option" onclick="window.shareTo('gmail')">
+                    <i class="fa-solid fa-envelope share-icon" style="color: #EA4335;"></i> <span class="share-label">Gmail</span>
+                </div>
+                <div class="share-option" onclick="window.shareTo('whatsapp')">
+                    <i class="fa-brands fa-whatsapp share-icon" style="color: #25D366;"></i> <span class="share-label">WhatsApp</span>
+                </div>
+                <div class="share-option" onclick="window.shareTo('x')">
+                    <i class="fa-brands fa-x-twitter share-icon" style="color: #000000;"></i> <span class="share-label">X</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">Link added successfully!</div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
